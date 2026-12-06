@@ -1,0 +1,45 @@
+name: Require Admin Triage & Approval
+
+on:
+  issues:
+    types: [opened]
+  pull_request_target:
+    types: [opened]
+
+permissions:
+  issues: write
+  pull-requests: write
+
+jobs:
+  mark-needs-approval:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Label and notify maintainer review required
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const isPR = Boolean(context.payload.pull_request);
+            const issueNumber = isPR
+              ? context.payload.pull_request.number
+              : context.payload.issue.number;
+            const author = isPR
+              ? context.payload.pull_request.user.login
+              : context.payload.issue.user.login;
+
+            await github.rest.issues.addLabels({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              issue_number: issueNumber,
+              labels: ['needs-admin-approval'],
+            });
+
+            if (author !== 'hovahyii') {
+              await github.rest.issues.createComment({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                issue_number: issueNumber,
+                body: isPR
+                  ? 'Thank you for opening this pull request! Maintainer approval (`@hovahyii`) is required before this PR can be merged.'
+                  : 'Thank you for submitting this issue! It has been queued for maintainer (`@hovahyii`) review and approval.',
+              });
+            }

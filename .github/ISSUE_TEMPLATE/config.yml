@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Kelyp Platform Features & Bugs Portal
+    url: https://kelyp.my/feature-requests
+    about: Submit platform bugs or feature ideas directly to Kelyp Support (@kelyp_aiot_bot)
+  - name: Kelyp Docs & API Reference
+    url: https://kelyp.my/docs
+    about: Read HTTP REST, MQTT, WebSocket, LoRaWAN, and CLI docs
