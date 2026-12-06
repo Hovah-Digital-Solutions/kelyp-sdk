@@ -1,7 +1,7 @@
 # Kelyp SDK Changelog
 
 ## v2.3.0 — 6 Dec 2026
-- **Initial Public Release (`hovahyii/kelyp-sdk`):** Extracted Kelyp CLI and sanitized ESP32 firmware starter sketches into a dedicated public MIT-licensed repository.
+- **Initial Public Release (`Hovah-Digital-Solutions/kelyp-sdk`):** Extracted Kelyp CLI and sanitized ESP32 firmware starter sketches into a dedicated public MIT-licensed repository.
 - **Kelyp Agent CLI (`cli/`):** Supports `login --token`, `prompt`, `agent`, `tail` (MYT UTC+8), and `feature-request` routed to `@kelyp_aiot_bot`.
 - **ESP32 Firmware Sketches (`firmware/`):**
   - `esp32_gpio2_blink`: Standalone GPIO2 hardware sanity sketch.
