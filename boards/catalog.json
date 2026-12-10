@@ -1,0 +1,249 @@
+{
+  "schema_version": 1,
+  "api": {
+    "base_url": "https://api.kelyp.my",
+    "telemetry_path": "/v1/telemetry",
+    "state_path": "/v1/state",
+    "authentication": "Authorization: Bearer <KELYP_DEVICE_TOKEN>"
+  },
+  "serial_gateway": {
+    "example_path": "gateway/kelyp_serial_gateway.py",
+    "requirements_path": "gateway/requirements.txt",
+    "documentation_path": "gateway/README.md",
+    "token_environment_variable": "KELYP_DEVICE_TOKEN",
+    "input_format": "UTF-8 newline-delimited flat JSON with keys V0 through V99"
+  },
+  "boards": [
+    {
+      "id": "esp32-devkitc-v4",
+      "name": "Espressif ESP32-DevKitC V4 (ESP32-WROOM-32)",
+      "family": "ESP32",
+      "language": "Arduino C++ (ESP32 Arduino core)",
+      "transport": "Wi-Fi HTTPS",
+      "adapter": "Onboard 2.4 GHz Wi-Fi",
+      "example_path": "firmware/esp32_kelyp_telemetry/esp32_kelyp_telemetry.ino",
+      "source_url": "https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32/esp32-devkitc/index.html",
+      "verification_status": "static-checks-only"
+    },
+    {
+      "id": "esp32-s3-devkitc-1",
+      "name": "Espressif ESP32-S3-DevKitC-1 (ESP32-S3-WROOM-1)",
+      "family": "ESP32-S3",
+      "language": "Arduino C++ (ESP32 Arduino core)",
+      "transport": "Wi-Fi HTTPS",
+      "adapter": "Onboard 2.4 GHz Wi-Fi; external LED required for default V2 output",
+      "example_path": "firmware/esp32_kelyp_telemetry/esp32_kelyp_telemetry.ino",
+      "source_url": "https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32s3/esp32-s3-devkitc-1/index.html",
+      "verification_status": "static-checks-only"
+    },
+    {
+      "id": "esp32-c3-devkitm-1",
+      "name": "Espressif ESP32-C3-DevKitM-1 (ESP32-C3-MINI-1)",
+      "family": "ESP32-C3",
+      "language": "Arduino C++ (ESP32 Arduino core)",
+      "transport": "Wi-Fi HTTPS",
+      "adapter": "Onboard 2.4 GHz Wi-Fi; external LED required for default V2 output",
+      "example_path": "firmware/esp32_kelyp_telemetry/esp32_kelyp_telemetry.ino",
+      "source_url": "https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32c3/esp32-c3-devkitm-1/index.html",
+      "verification_status": "static-checks-only"
+    },
+    {
+      "id": "nodemcu-v1-esp12e",
+      "name": "NodeMCU 1.0 (ESP-12E / ESP8266EX)",
+      "family": "ESP8266",
+      "language": "Arduino C++ (ESP8266 Arduino core)",
+      "transport": "Wi-Fi HTTPS",
+      "adapter": "Onboard ESP8266 Wi-Fi",
+      "example_path": "firmware/nodemcu_esp8266_kelyp/nodemcu_esp8266_kelyp.ino",
+      "source_url": "https://github.com/nodemcu/nodemcu-devkit-v1.0",
+      "verification_status": "static-checks-only"
+    },
+    {
+      "id": "arduino-uno-r3",
+      "name": "Arduino Uno R3 (ATmega328P)",
+      "family": "Arduino Uno",
+      "language": "Arduino C++",
+      "transport": "USB serial NDJSON to host HTTPS gateway",
+      "adapter": "USB cable plus gateway/kelyp_serial_gateway.py",
+      "example_path": "firmware/arduino_uno_nano_mega_serial/arduino_uno_nano_mega_serial.ino",
+      "source_url": "https://docs.arduino.cc/hardware/uno-rev3/",
+      "verification_status": "static-checks-only"
+    },
+    {
+      "id": "arduino-nano-atmega328p",
+      "name": "Arduino Nano (ATmega328P)",
+      "family": "Arduino Nano",
+      "language": "Arduino C++",
+      "transport": "USB serial NDJSON to host HTTPS gateway",
+      "adapter": "USB cable plus gateway/kelyp_serial_gateway.py",
+      "example_path": "firmware/arduino_uno_nano_mega_serial/arduino_uno_nano_mega_serial.ino",
+      "source_url": "https://docs.arduino.cc/hardware/nano/",
+      "verification_status": "static-checks-only"
+    },
+    {
+      "id": "arduino-mega-2560-r3",
+      "name": "Arduino Mega 2560 Rev3 (ATmega2560)",
+      "family": "Arduino Mega",
+      "language": "Arduino C++",
+      "transport": "USB serial NDJSON to host HTTPS gateway",
+      "adapter": "USB cable plus gateway/kelyp_serial_gateway.py",
+      "example_path": "firmware/arduino_uno_nano_mega_serial/arduino_uno_nano_mega_serial.ino",
+      "source_url": "https://docs.arduino.cc/hardware/mega-2560/",
+      "verification_status": "static-checks-only"
+    },
+    {
+      "id": "arduino-uno-r4-wifi",
+      "name": "Arduino Uno R4 WiFi (RA4M1 + ESP32-S3)",
+      "family": "Arduino Uno R4",
+      "language": "Arduino C++ (WiFiS3)",
+      "transport": "Wi-Fi HTTPS",
+      "adapter": "Onboard ESP32-S3 Wi-Fi via WiFiS3",
+      "example_path": "firmware/arduino_uno_r4_wifi_kelyp/arduino_uno_r4_wifi_kelyp.ino",
+      "source_url": "https://docs.arduino.cc/hardware/uno-r4-wifi/",
+      "verification_status": "static-checks-only"
+    },
+    {
+      "id": "microbit-v1-5-serial",
+      "name": "BBC micro:bit V1.5 (nRF51822)",
+      "family": "micro:bit v1",
+      "language": "MicroPython",
+      "transport": "USB serial NDJSON to host HTTPS gateway",
+      "adapter": "USB cable plus gateway/kelyp_serial_gateway.py",
+      "example_path": "firmware/microbit_serial/microbit_serial.py",
+      "source_url": "https://tech.microbit.org/hardware/1-5-revision/",
+      "verification_status": "static-checks-only"
+    },
+    {
+      "id": "microbit-v2-2-serial",
+      "name": "BBC micro:bit V2.2 (nRF52833)",
+      "family": "micro:bit v2",
+      "language": "MicroPython",
+      "transport": "USB serial NDJSON to host HTTPS gateway",
+      "adapter": "USB cable plus gateway/kelyp_serial_gateway.py",
+      "example_path": "firmware/microbit_serial/microbit_serial.py",
+      "source_url": "https://tech.microbit.org/hardware/2-2-revision/",
+      "verification_status": "static-checks-only"
+    },
+    {
+      "id": "microbit-v1-5-iotbit",
+      "name": "BBC micro:bit V1.5 + Elecfreaks IoT:bit EF03426 (ESP-12F)",
+      "family": "micro:bit v1",
+      "language": "MicroPython (ESP-AT UART)",
+      "transport": "UART to ESP8266 HTTPS",
+      "adapter": "IoT:bit ESP-12F; micro:bit P8 TX to ESP RX and P12 RX to ESP TX",
+      "example_path": "firmware/microbit_iotbit_uart/microbit_iotbit_uart.py",
+      "source_url": "https://wiki.elecfreaks.com/en/microbit/expansion-board/iot-bit",
+      "verification_status": "static-checks-only"
+    },
+    {
+      "id": "microbit-v2-2-iotbit",
+      "name": "BBC micro:bit V2.2 + Elecfreaks IoT:bit EF03426 (ESP-12F)",
+      "family": "micro:bit v2",
+      "language": "MicroPython (ESP-AT UART)",
+      "transport": "UART to ESP8266 HTTPS",
+      "adapter": "IoT:bit ESP-12F; micro:bit P8 TX to ESP RX and P12 RX to ESP TX",
+      "example_path": "firmware/microbit_iotbit_uart/microbit_iotbit_uart.py",
+      "source_url": "https://wiki.elecfreaks.com/en/microbit/expansion-board/iot-bit",
+      "verification_status": "static-checks-only"
+    },
+    {
+      "id": "raspberry-pi-pico",
+      "name": "Raspberry Pi Pico (RP2040, non-W)",
+      "family": "Raspberry Pi Pico",
+      "language": "MicroPython",
+      "transport": "USB serial NDJSON to host HTTPS gateway",
+      "adapter": "USB cable plus gateway/kelyp_serial_gateway.py",
+      "example_path": "firmware/pico_serial/pico_serial.py",
+      "source_url": "https://www.raspberrypi.com/documentation/microcontrollers/pico-series.html",
+      "verification_status": "static-checks-only"
+    },
+    {
+      "id": "raspberry-pi-pico-w",
+      "name": "Raspberry Pi Pico W (RP2040 + CYW43439)",
+      "family": "Raspberry Pi Pico W",
+      "language": "MicroPython",
+      "transport": "Wi-Fi HTTPS",
+      "adapter": "Onboard CYW43439 Wi-Fi",
+      "example_path": "firmware/pico_w_kelyp/pico_w_kelyp.py",
+      "source_url": "https://www.raspberrypi.com/documentation/microcontrollers/pico-series.html",
+      "verification_status": "static-checks-only"
+    },
+    {
+      "id": "raspberry-pi-pico-2-w",
+      "name": "Raspberry Pi Pico 2 W (RP2350 + CYW43439)",
+      "family": "Raspberry Pi Pico 2 W",
+      "language": "MicroPython",
+      "transport": "Wi-Fi HTTPS",
+      "adapter": "Onboard CYW43439 Wi-Fi",
+      "example_path": "firmware/pico_w_kelyp/pico_w_kelyp.py",
+      "source_url": "https://pip.raspberrypi.com/documents/RP-008304-DS",
+      "verification_status": "static-checks-only"
+    },
+    {
+      "id": "raspberry-pi-zero-2-w",
+      "name": "Raspberry Pi Zero 2 W",
+      "family": "Raspberry Pi",
+      "language": "Python 3 (standard library)",
+      "transport": "Wi-Fi HTTPS",
+      "adapter": "Onboard 2.4 GHz Wi-Fi",
+      "example_path": "clients/raspberry_pi/kelyp_raspberry_pi.py",
+      "source_url": "https://www.raspberrypi.com/products/raspberry-pi-zero-2-w/",
+      "verification_status": "static-checks-only"
+    },
+    {
+      "id": "raspberry-pi-4-model-b",
+      "name": "Raspberry Pi 4 Model B",
+      "family": "Raspberry Pi",
+      "language": "Python 3 (standard library)",
+      "transport": "Ethernet or Wi-Fi HTTPS",
+      "adapter": "Onboard Ethernet or supported Wi-Fi",
+      "example_path": "clients/raspberry_pi/kelyp_raspberry_pi.py",
+      "source_url": "https://www.raspberrypi.com/products/raspberry-pi-4-model-b/",
+      "verification_status": "static-checks-only"
+    },
+    {
+      "id": "raspberry-pi-5",
+      "name": "Raspberry Pi 5",
+      "family": "Raspberry Pi",
+      "language": "Python 3 (standard library)",
+      "transport": "Ethernet or Wi-Fi HTTPS",
+      "adapter": "Onboard Ethernet or supported Wi-Fi",
+      "example_path": "clients/raspberry_pi/kelyp_raspberry_pi.py",
+      "source_url": "https://www.raspberrypi.com/products/raspberry-pi-5/",
+      "verification_status": "static-checks-only"
+    },
+    {
+      "id": "stm32-nucleo-f103rb-esp01",
+      "name": "ST NUCLEO-F103RB + ESP-01 (ESP8266)",
+      "family": "STM32 Nucleo",
+      "language": "Arduino C++ (STM32duino + ESP-AT)",
+      "transport": "UART to ESP-01 HTTPS",
+      "adapter": "Serial2 on PA2/PA3; 3.3 V ESP-01 with SSL-capable ESP-AT firmware",
+      "example_path": "firmware/stm32_esp01_at_kelyp/stm32_esp01_at_kelyp.ino",
+      "source_url": "https://www.st.com/en/evaluation-tools/nucleo-f103rb.html",
+      "verification_status": "static-checks-only"
+    },
+    {
+      "id": "stm32-blue-pill-f103c8t6-esp01",
+      "name": "Blue Pill community board (STM32F103C8T6) + ESP-01 (ESP8266)",
+      "family": "STM32 Blue Pill",
+      "language": "Arduino C++ (STM32duino + ESP-AT)",
+      "transport": "UART to ESP-01 HTTPS",
+      "adapter": "Serial2 on PA2/PA3; 3.3 V ESP-01 with SSL-capable ESP-AT firmware",
+      "example_path": "firmware/stm32_esp01_at_kelyp/stm32_esp01_at_kelyp.ino",
+      "source_url": "https://www.st.com/en/microcontrollers-microprocessors/stm32f103c8.html",
+      "verification_status": "static-checks-only"
+    },
+    {
+      "id": "heltec-wifi-lora-32-v3-as923",
+      "name": "Heltec WiFi LoRa 32 V3 (ESP32-S3 + SX1262)",
+      "family": "ESP32 LoRaWAN",
+      "language": "Arduino C++ (RadioLib LoRaWAN)",
+      "transport": "LoRaWAN OTAA AS923-1 or AS923-2 via a network server",
+      "adapter": "Onboard SX1262 plus LoRaWAN gateway and LNS HTTPS integration",
+      "example_path": "firmware/esp32_lorawan_as923/esp32_lorawan_as923.ino",
+      "source_url": "https://wiki.heltec.org/docs/devices/open-source-hardware/esp32-series/lora-32/wifi-lora-32-v3",
+      "verification_status": "static-checks-only"
+    }
+  ]
+}

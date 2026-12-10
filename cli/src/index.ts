@@ -40,7 +40,7 @@ Kelyp IoT Agent CLI — kelyp.my
 
 Usage:
   klyp login --token <api_token>             Save your Kelyp API token (FYP Solo+ required)
-  klyp prompt "<hardware description>"       Compile an IoT dashboard & ESP32 firmware
+  klyp prompt "<hardware description>"       Compile an IoT dashboard & firmware spec
   klyp agent "<goal>"                        Run multi-step autonomous IoT Agent Mode
   klyp tail <project_id> [pin]               Stream recent MYT telemetry points
   klyp feature-request "<title>" "<details>" Send a feature request to Kelyp / @kelyp_aiot_bot
