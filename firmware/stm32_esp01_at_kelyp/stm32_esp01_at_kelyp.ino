@@ -184,13 +184,13 @@ bool sendCommand(const String& command, const char* marker,
 
 bool connectKelyp() {
   // Certificate verification depends on the ESP-AT SSL configuration.
-  return sendCommand("AT+CIPSTART=\"SSL\",\"kelyp.my\",443", "CONNECT", 10000);
+  return sendCommand("AT+CIPSTART=\"SSL\",\"api.kelyp.my\",443", "CONNECT", 10000);
 }
 
 bool postTelemetry(const String& payload) {
   String request = "POST ";
   request += KELYP_TELEMETRY_PATH;
-  request += " HTTP/1.1\r\nHost: kelyp.my\r\nAuthorization: Bearer ";
+  request += " HTTP/1.1\r\nHost: api.kelyp.my\r\nAuthorization: Bearer ";
   request += DEVICE_TOKEN;
   request += "\r\nContent-Type: application/json\r\nContent-Length: ";
   request += String(payload.length());

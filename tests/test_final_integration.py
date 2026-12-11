@@ -16,9 +16,11 @@ class FinalIntegrationContractTests(unittest.TestCase):
             "clients/raspberry_pi/kelyp_raspberry_pi.py",
             "firmware/pico_w_kelyp/pico_w_kelyp.py",
             "firmware/esp32_kelyp_telemetry/esp32_kelyp_telemetry.ino",
+            "firmware/microbit_iotbit_uart/microbit_iotbit_uart.py",
+            "firmware/stm32_esp01_at_kelyp/stm32_esp01_at_kelyp.ino",
         ]:
             source = (ROOT / path).read_text()
-            self.assertTrue("https://api.kelyp.my" in source or "HOST = \"api.kelyp.my\"" in source)
+            self.assertTrue("api.kelyp.my" in source)
             self.assertNotIn("https://kelyp.my/v1", source)
 
     def test_pico_tls_fails_closed_and_preserves_telemetry_sensor(self):

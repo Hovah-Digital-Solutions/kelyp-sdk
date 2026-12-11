@@ -167,12 +167,12 @@ def command(text, marker, timeout_ms=3000):
 
 
 def post_telemetry(payload):
-    if not command('AT+CIPSTART="SSL","kelyp.my",443', "CONNECT", 10000):
+    if not command('AT+CIPSTART="SSL","api.kelyp.my",443', "CONNECT", 10000):
         return False
     request = (
         "POST "
         + KELYP_TELEMETRY_PATH
-        + " HTTP/1.1\r\nHost: kelyp.my\r\nAuthorization: Bearer "
+        + " HTTP/1.1\r\nHost: api.kelyp.my\r\nAuthorization: Bearer "
         + DEVICE_TOKEN
         + "\r\nContent-Type: application/json\r\nContent-Length: "
         + str(len(payload))

@@ -11,8 +11,8 @@ Python 3.9+ is recommended. Only `pyserial` is external; HTTP, JSON, retry, and 
 ```bash
 python -m pip install -r gateway/requirements.txt
 export KELYP_DEVICE_TOKEN='replace-with-your-device-token'
-# Optional; defaults to https://kelyp.my. Do not include /v1/telemetry.
-export KELYP_API_BASE='https://kelyp.my'
+# Optional; defaults to https://api.kelyp.my. Do not include /v1/telemetry.
+export KELYP_API_BASE='https://api.kelyp.my'
 python gateway/kelyp_serial_gateway.py --port /dev/ttyUSB0 --baud 115200
 ```
 
