@@ -23,7 +23,7 @@
       "adapter": "Onboard 2.4 GHz Wi-Fi",
       "example_path": "firmware/esp32_kelyp_telemetry/esp32_kelyp_telemetry.ino",
       "source_url": "https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32/esp32-devkitc/index.html",
-      "verification_status": "static-checks-only"
+      "verification_status": "compile-checked"
     },
     {
       "id": "esp32-s3-devkitc-1",
@@ -56,7 +56,7 @@
       "adapter": "Onboard ESP8266 Wi-Fi",
       "example_path": "firmware/nodemcu_esp8266_kelyp/nodemcu_esp8266_kelyp.ino",
       "source_url": "https://github.com/nodemcu/nodemcu-devkit-v1.0",
-      "verification_status": "static-checks-only"
+      "verification_status": "compile-checked"
     },
     {
       "id": "arduino-uno-r3",
@@ -67,7 +67,7 @@
       "adapter": "USB cable plus gateway/kelyp_serial_gateway.py",
       "example_path": "firmware/arduino_uno_nano_mega_serial/arduino_uno_nano_mega_serial.ino",
       "source_url": "https://docs.arduino.cc/hardware/uno-rev3/",
-      "verification_status": "static-checks-only"
+      "verification_status": "compile-checked"
     },
     {
       "id": "arduino-nano-atmega328p",
@@ -100,7 +100,7 @@
       "adapter": "Onboard ESP32-S3 Wi-Fi via WiFiS3",
       "example_path": "firmware/arduino_uno_r4_wifi_kelyp/arduino_uno_r4_wifi_kelyp.ino",
       "source_url": "https://docs.arduino.cc/hardware/uno-r4-wifi/",
-      "verification_status": "static-checks-only"
+      "verification_status": "compile-checked"
     },
     {
       "id": "microbit-v1-5-serial",
@@ -221,7 +221,7 @@
       "adapter": "Serial2 on PA2/PA3; 3.3 V ESP-01 with SSL-capable ESP-AT firmware",
       "example_path": "firmware/stm32_esp01_at_kelyp/stm32_esp01_at_kelyp.ino",
       "source_url": "https://www.st.com/en/evaluation-tools/nucleo-f103rb.html",
-      "verification_status": "static-checks-only"
+      "verification_status": "compile-checked"
     },
     {
       "id": "stm32-blue-pill-f103c8t6-esp01",
@@ -243,7 +243,7 @@
       "adapter": "Onboard SX1262 plus LoRaWAN gateway and LNS HTTPS integration",
       "example_path": "firmware/esp32_lorawan_as923/esp32_lorawan_as923.ino",
       "source_url": "https://wiki.heltec.org/docs/devices/open-source-hardware/esp32-series/lora-32/wifi-lora-32-v3",
-      "verification_status": "static-checks-only"
+      "verification_status": "compile-checked"
     }
   ]
 }

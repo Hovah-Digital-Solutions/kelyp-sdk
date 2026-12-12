@@ -87,7 +87,9 @@ class CatalogTests(unittest.TestCase):
     def test_verification_status_does_not_claim_hardware_testing(self):
         for board in self.boards:
             with self.subTest(board_id=board["id"]):
-                self.assertEqual(board["verification_status"], "static-checks-only")
+                self.assertIn(board["verification_status"], {"static-checks-only", "compile-checked"})
+        compiled = {board["id"] for board in self.boards if board["verification_status"] == "compile-checked"}
+        self.assertEqual(compiled, {"esp32-devkitc-v4", "nodemcu-v1-esp12e", "arduino-uno-r3", "arduino-uno-r4-wifi", "stm32-nucleo-f103rb-esp01", "heltec-wifi-lora-32-v3-as923"})
 
     def test_gateway_companion_files_exist(self):
         gateway = self.catalog["serial_gateway"]
@@ -103,6 +105,7 @@ class CatalogTests(unittest.TestCase):
             with self.subTest(board_id=board["id"]):
                 self.assertIn(board["id"], readme)
         self.assertIn("static-checks-only", readme)
+        self.assertIn("compile-checked", readme)
         self.assertIn("No hardware-in-the-loop", readme)
 
 

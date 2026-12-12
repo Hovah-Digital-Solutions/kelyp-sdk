@@ -39,11 +39,11 @@ This plan covers the board catalog, host Python clients, USB serial gateway and 
 - Live unauthenticated `https://api.kelyp.my/v1/state?pins=V2`: `401`.
 - Live unauthenticated GET `https://api.kelyp.my/v1/telemetry`: `405` (POST required).
 
-The 67 tests are host/static verification. They do not establish Arduino/STM32 compilation, MicroPython-device execution, physical serial/UART behavior, TLS interoperability, LoRaWAN join, or live authenticated API acceptance.
+The 67 tests are host/static verification. In addition, six affected C++ examples were clean-compiled with Arduino CLI: ESP32 (`esp32:esp32:esp32`, core 4.0.0), Uno R4 WiFi (`arduino:renesas_uno:unor4wifi`, core 1.6.0), NodeMCU (`esp8266:esp8266:nodemcuv2`, core 3.1.2), Heltec WiFi LoRa 32 V3 (`esp32:esp32:heltec_wifi_lora_32_V3`, RadioLib 7.1.2), Nucleo F103RB (`STMicroelectronics:stm32:Nucleo_64:pnum=NUCLEO_F103RB`, core 3.1.0), and Arduino Uno serial (`arduino:avr:uno`, core 1.8.8). These compile checks do not establish MicroPython-device execution, physical serial/UART behavior, TLS interoperability, LoRaWAN join, or live authenticated API acceptance.
 
 ## Remaining release gates
 
-1. Compile each embedded example with its pinned board core/library versions; record failures separately from host checks.
+1. Compile each remaining embedded example with its pinned board core/library versions; record failures separately from host checks. The six completed compile results above are not hardware tests.
 2. Test one device per transport with a lab token, including TLS CA rotation and reconnect behavior.
 3. Verify ESP-AT receive-mode configuration and current/power requirements on actual adapters.
 4. Test LoRaWAN OTAA session persistence, AS923-1/AS923-2 selection and LNS-to-Kelyp authentication in a lab.
