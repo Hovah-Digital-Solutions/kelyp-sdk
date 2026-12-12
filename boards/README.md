@@ -3,6 +3,7 @@
 This catalog maps specific teaching-lab boards to the smallest usable Kelyp path. It distinguishes native networking, a UART Wi-Fi adapter, a host serial gateway, and LoRaWAN; it does not imply that every board has native Wi-Fi.
 
 **Verification legend:** `static-checks-only` means repository tests checked paths, source structure, endpoint strings, and Python syntax. No hardware-in-the-loop, firmware toolchain, radio, or live Kelyp API verification has been performed. Pin assignments, adapter firmware, power budgets, and local regulations must be checked before a lab session.
+`compile-checked` means the example compiled with the recorded board core/library versions; it is not hardware testing.
 
 Machine-readable source: [`catalog.json`](catalog.json). Each row's model links to its hardware or adapter source.
 
@@ -18,14 +19,14 @@ Machine-readable source: [`catalog.json`](catalog.json). Each row's model links 
 
 | Catalog ID | Exact model | Transport | Adapter / wiring | Example | Verification |
 |---|---|---|---|---|---|
-| `esp32-devkitc-v4` | [Espressif ESP32-DevKitC V4 (ESP32-WROOM-32)](https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32/esp32-devkitc/index.html) | Wi-Fi HTTPS | Onboard Wi-Fi | `firmware/esp32_kelyp_telemetry/esp32_kelyp_telemetry.ino` | `static-checks-only` |
+| `esp32-devkitc-v4` | [Espressif ESP32-DevKitC V4 (ESP32-WROOM-32)](https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32/esp32-devkitc/index.html) | Wi-Fi HTTPS | Onboard Wi-Fi | `firmware/esp32_kelyp_telemetry/esp32_kelyp_telemetry.ino` | `compile-checked` |
 | `esp32-s3-devkitc-1` | [Espressif ESP32-S3-DevKitC-1 (ESP32-S3-WROOM-1)](https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32s3/esp32-s3-devkitc-1/index.html) | Wi-Fi HTTPS | Onboard Wi-Fi; default V2 output disabled unless an external LED pin is configured | `firmware/esp32_kelyp_telemetry/esp32_kelyp_telemetry.ino` | `static-checks-only` |
 | `esp32-c3-devkitm-1` | [Espressif ESP32-C3-DevKitM-1 (ESP32-C3-MINI-1)](https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32c3/esp32-c3-devkitm-1/index.html) | Wi-Fi HTTPS | Onboard Wi-Fi; default V2 output disabled unless an external LED pin is configured | `firmware/esp32_kelyp_telemetry/esp32_kelyp_telemetry.ino` | `static-checks-only` |
-| `nodemcu-v1-esp12e` | [NodeMCU 1.0 (ESP-12E / ESP8266EX)](https://github.com/nodemcu/nodemcu-devkit-v1.0) | Wi-Fi HTTPS | Onboard ESP8266 Wi-Fi | `firmware/nodemcu_esp8266_kelyp/nodemcu_esp8266_kelyp.ino` | `static-checks-only` |
-| `arduino-uno-r3` | [Arduino Uno R3 (ATmega328P)](https://docs.arduino.cc/hardware/uno-rev3/) | USB serial NDJSON | USB + Python gateway | `firmware/arduino_uno_nano_mega_serial/arduino_uno_nano_mega_serial.ino` | `static-checks-only` |
+| `nodemcu-v1-esp12e` | [NodeMCU 1.0 (ESP-12E / ESP8266EX)](https://github.com/nodemcu/nodemcu-devkit-v1.0) | Wi-Fi HTTPS | Onboard ESP8266 Wi-Fi | `firmware/nodemcu_esp8266_kelyp/nodemcu_esp8266_kelyp.ino` | `compile-checked` |
+| `arduino-uno-r3` | [Arduino Uno R3 (ATmega328P)](https://docs.arduino.cc/hardware/uno-rev3/) | USB serial NDJSON | USB + Python gateway | `firmware/arduino_uno_nano_mega_serial/arduino_uno_nano_mega_serial.ino` | `compile-checked` |
 | `arduino-nano-atmega328p` | [Arduino Nano (ATmega328P)](https://docs.arduino.cc/hardware/nano/) | USB serial NDJSON | USB + Python gateway | `firmware/arduino_uno_nano_mega_serial/arduino_uno_nano_mega_serial.ino` | `static-checks-only` |
 | `arduino-mega-2560-r3` | [Arduino Mega 2560 Rev3 (ATmega2560)](https://docs.arduino.cc/hardware/mega-2560/) | USB serial NDJSON | USB + Python gateway | `firmware/arduino_uno_nano_mega_serial/arduino_uno_nano_mega_serial.ino` | `static-checks-only` |
-| `arduino-uno-r4-wifi` | [Arduino Uno R4 WiFi (RA4M1 + ESP32-S3)](https://docs.arduino.cc/hardware/uno-r4-wifi/) | Wi-Fi HTTPS | WiFiS3 / onboard ESP32-S3 | `firmware/arduino_uno_r4_wifi_kelyp/arduino_uno_r4_wifi_kelyp.ino` | `static-checks-only` |
+| `arduino-uno-r4-wifi` | [Arduino Uno R4 WiFi (RA4M1 + ESP32-S3)](https://docs.arduino.cc/hardware/uno-r4-wifi/) | Wi-Fi HTTPS | WiFiS3 / onboard ESP32-S3 | `firmware/arduino_uno_r4_wifi_kelyp/arduino_uno_r4_wifi_kelyp.ino` | `compile-checked` |
 | `microbit-v1-5-serial` | [BBC micro:bit V1.5 (nRF51822)](https://tech.microbit.org/hardware/1-5-revision/) | USB serial NDJSON | USB + Python gateway | `firmware/microbit_serial/microbit_serial.py` | `static-checks-only` |
 | `microbit-v2-2-serial` | [BBC micro:bit V2.2 (nRF52833)](https://tech.microbit.org/hardware/2-2-revision/) | USB serial NDJSON | USB + Python gateway | `firmware/microbit_serial/microbit_serial.py` | `static-checks-only` |
 | `microbit-v1-5-iotbit` | BBC micro:bit V1.5 + [Elecfreaks IoT:bit EF03426 (ESP-12F)](https://wiki.elecfreaks.com/en/microbit/expansion-board/iot-bit) | UART Wi-Fi HTTPS | P8 TX, P12 RX, 115200 baud | `firmware/microbit_iotbit_uart/microbit_iotbit_uart.py` | `static-checks-only` |
@@ -36,9 +37,9 @@ Machine-readable source: [`catalog.json`](catalog.json). Each row's model links 
 | `raspberry-pi-zero-2-w` | [Raspberry Pi Zero 2 W](https://www.raspberrypi.com/products/raspberry-pi-zero-2-w/) | Wi-Fi HTTPS | Onboard 2.4 GHz Wi-Fi; standard-library Python client | `clients/raspberry_pi/kelyp_raspberry_pi.py` | `static-checks-only` |
 | `raspberry-pi-4-model-b` | [Raspberry Pi 4 Model B](https://www.raspberrypi.com/products/raspberry-pi-4-model-b/) | Ethernet/Wi-Fi HTTPS | Standard-library Python client | `clients/raspberry_pi/kelyp_raspberry_pi.py` | `static-checks-only` |
 | `raspberry-pi-5` | [Raspberry Pi 5](https://www.raspberrypi.com/products/raspberry-pi-5/) | Ethernet/Wi-Fi HTTPS | Standard-library Python client | `clients/raspberry_pi/kelyp_raspberry_pi.py` | `static-checks-only` |
-| `stm32-nucleo-f103rb-esp01` | [ST NUCLEO-F103RB](https://www.st.com/en/evaluation-tools/nucleo-f103rb.html) + ESP-01 | UART Wi-Fi HTTPS | STM32 PA2 TX to ESP RX; PA3 RX to ESP TX; common GND; suitable 3.3 V supply | `firmware/stm32_esp01_at_kelyp/stm32_esp01_at_kelyp.ino` | `static-checks-only` |
+| `stm32-nucleo-f103rb-esp01` | [ST NUCLEO-F103RB](https://www.st.com/en/evaluation-tools/nucleo-f103rb.html) + ESP-01 | UART Wi-Fi HTTPS | STM32 PA2 TX to ESP RX; PA3 RX to ESP TX; common GND; suitable 3.3 V supply | `firmware/stm32_esp01_at_kelyp/stm32_esp01_at_kelyp.ino` | `compile-checked` |
 | `stm32-blue-pill-f103c8t6-esp01` | [Blue Pill community board (STM32F103C8T6)](https://www.st.com/en/microcontrollers-microprocessors/stm32f103c8.html) + ESP-01 | UART Wi-Fi HTTPS | STM32 PA2 TX to ESP RX; PA3 RX to ESP TX; common GND; suitable 3.3 V supply | `firmware/stm32_esp01_at_kelyp/stm32_esp01_at_kelyp.ino` | `static-checks-only` |
-| `heltec-wifi-lora-32-v3-as923` | [Heltec WiFi LoRa 32 V3 (ESP32-S3 + SX1262)](https://wiki.heltec.org/docs/devices/open-source-hardware/esp32-series/lora-32/wifi-lora-32-v3) | LoRaWAN OTAA | SX1262 + gateway + LNS integration | `firmware/esp32_lorawan_as923/esp32_lorawan_as923.ino` | `static-checks-only` |
+| `heltec-wifi-lora-32-v3-as923` | [Heltec WiFi LoRa 32 V3 (ESP32-S3 + SX1262)](https://wiki.heltec.org/docs/devices/open-source-hardware/esp32-series/lora-32/wifi-lora-32-v3) | LoRaWAN OTAA | SX1262 + gateway + LNS integration | `firmware/esp32_lorawan_as923/esp32_lorawan_as923.ino` | `compile-checked` |
 
 ## Example notes and prerequisites
 
